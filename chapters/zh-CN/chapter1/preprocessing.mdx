@@ -75,7 +75,9 @@ def is_audio_length_in_range(input_length):
 
 ```py
 # 使用librosa从音频文件里获取该音频的长度
-new_column = [librosa.get_duration(filename=x) for x in minds["path"]]
+new_column = [
+    librosa.get_duration(y=x["array"], sr=x["sampling_rate"]) for x in minds["audio"]
+]
 minds = minds.add_column("duration", new_column)
 
 # 使用🤗 Datasets的`filter`方法来进行过滤
@@ -116,6 +118,13 @@ feature_extractor = WhisperFeatureExtractor.from_pretrained("openai/whisper-smal
 ```py
 def prepare_dataset(example):
     audio = example["audio"]
+
+    if audio["sampling_rate"] != 16000:
+        audio_array = librosa.resample(
+            audio["array"], orig_sr=audio["sampling_rate"], target_sr=16000
+        )
+        audio = {"array": audio_array, "sampling_rate": 16000}
+
     features = feature_extractor(
         audio["array"], sampling_rate=audio["sampling_rate"], padding=True
     )
