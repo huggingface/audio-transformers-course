@@ -35,6 +35,8 @@ With streaming mode, the data is not downloaded to disk. Thus, neither the downl
 If we want to re-use the dataset, the streaming steps must be repeated, with the audio files loaded and processed on
 the fly again. For this reason, it is advised to download datasets that you are likely to use multiple times.
 
+Before running the example, sign in to the Hugging Face Hub and request access on the [GigaSpeech dataset page](https://huggingface.co/datasets/speechcolab/gigaspeech), following its access instructions. Then [authenticate your environment](https://huggingface.co/docs/huggingface_hub/quick-start#authentication) with the same account.
+
 How can you enable streaming mode? Easy! Just set `streaming=True` when you load your dataset. The rest will be taken
 care for you:
 
